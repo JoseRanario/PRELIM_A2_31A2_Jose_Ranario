@@ -1,0 +1,22 @@
+﻿@model List<PRELIM_A2_31A2_Jose_Ranarion.Models.Book>
+
+<h2><u>📚 Library Book List</u></h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No books available in the library.</p>
+}
+else
+{
+    <ul>
+        @foreach (var book in Model)
+        {
+            <li>
+                <strong><u>@book.Title</u></strong><br />
+                <strong>ISBN:</strong> @book.ISBN<br />
+                <strong>Author:</strong>@book.Author?.Name
+                <p><em>@book.Author.Biography</em></p>
+            </li>
+        }
+    </ul>
+}   

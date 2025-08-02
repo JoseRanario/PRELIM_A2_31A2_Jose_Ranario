@@ -1,0 +1,20 @@
+﻿@model List<PRELIM_A2_31A2_Jose_Ranarion.Models.Book>
+
+@{
+    ViewData["Title"] = "Returned Books";
+}
+
+<h2>Returned Books</h2>
+
+@foreach (var book in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Borrower:</strong> @book.BorrowerName</p>
+            <p><strong>Title:</strong> @book.Title</p>
+            <p><strong>Author:</strong> @book.AuthorName</p>
+            <p><strong>Date Borrowed:</strong> @book.DateBorrowed?.ToString("yyyy-MM-dd")</p>
+            <p><strong>Date Returned:</strong> @book.DateReturned?.ToString("yyyy-MM-dd")</p>
+        </div>
+    </div>
+}

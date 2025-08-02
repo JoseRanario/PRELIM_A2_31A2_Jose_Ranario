@@ -1,0 +1,21 @@
+﻿@model PRELIM_A2_31A2_Jose_Ranarion.Models.Book
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h2>Add a New Book</h2>
+
+<form asp-action="AddBook" method="post">
+    <div>
+        <label>Title:</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+    <div>
+        <label>ISBN:</label>
+        <input asp-for="ISBN" class="form-control" />
+    </div>
+    <div>
+        <label>Author:</label>
+        <input asp-for="AuthorName" class="form-control" />
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Add Book</button>
+</form>

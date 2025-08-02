@@ -1,0 +1,40 @@
+﻿@model List<PRELIM_A2_31A2_Jose_Ranarion.Models.Book>
+
+@{
+    ViewData["Title"] = "Borrowed Books";
+}
+
+<h2>Borrowed Books</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Borrower</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Date Borrowed</th>
+            <th>Date Returned</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.BorrowerName</td>
+                <td>@book.Title</td>
+                <td>@book.AuthorName</td>
+                <td>@book.DateBorrowed?.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@book.DateReturned?.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    @if (book.IsBorrowed)
+                    {
+                        <a asp-action="Return" asp-route-id="@book.BookId" class="btn btn-warning btn-sm">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="ViewAllBooks" class="btn btn-secondary">Back to All Books</a>

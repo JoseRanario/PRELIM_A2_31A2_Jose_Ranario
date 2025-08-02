@@ -1,0 +1,54 @@
+﻿@model List<PRELIM_A2_31A2_Jose_Ranarion.Models.Book>
+
+@{
+    ViewData["Title"] = "All Books";
+}
+
+<h2>All Books</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Book ID</th>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.BookId</td>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@book.AuthorName</td>
+                <td>
+                    @if (book.IsBorrowed)
+                    {
+                        <span class="text-danger">Borrowed</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">Available</span>
+                    }
+                </td>
+                <td>
+                    @if (!book.IsBorrowed)
+                    {
+                        <a asp-action="Borrow" asp-route-id="@book.BookId" class="btn btn-primary btn-sm">Borrow</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Return" asp-route-id="@book.BookId" class="btn btn-warning btn-sm">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="AddBook" class="btn btn-success">Add New Book</a>
+<a asp-action="ViewBorrowedBooks" class="btn btn-secondary">View Borrowed Books</a>
